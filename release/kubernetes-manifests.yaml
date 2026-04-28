@@ -352,7 +352,7 @@ spec:
       serviceAccountName: shippingservice
       securityContext:
         fsGroup: 1000
-        runAsGroup: 1000
+        runAsGroup: 1000 
         runAsNonRoot: true
         runAsUser: 1000
       containers:
@@ -714,6 +714,7 @@ spec:
         app: frontend
       annotations:
         sidecar.istio.io/rewriteAppHTTPProbers: "true"
+        instrumentation.opentelemetry.io/inject-go: "true"
     spec:
       serviceAccountName: frontend
       securityContext:
@@ -774,6 +775,11 @@ spec:
           #   value: "aws"
           - name: ENABLE_PROFILER
             value: "0"
+          env:
+          - name: OTEL_EXPORTER_OTLP_ENDPOINT
+            value: http://otel-collector:4317
+          - name: OTEL_SERVICE_NAME
+            value: frontend
           # - name: CYMBAL_BRANDING
           #   value: "true"
           # - name: ENABLE_ASSISTANT
